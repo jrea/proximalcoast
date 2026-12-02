@@ -13,7 +13,7 @@ const c=new pg.Client({connectionString:dsn,ssl:{rejectUnauthorized:true},connec
 try {
  await c.connect();
  const {rows:[{db}]}=await c.query('select current_database() db');
- if(!['x_creator',target.hostname.split('.')[0]].includes(db))throw Error('Unexpected database identity.');
+ if(!['x_rewards','x_creator',target.hostname.split('.')[0]].includes(db))throw Error('Unexpected database identity.');
  await c.query('begin');
  const args=[key,cycle];
  const {rows:[existing]}=await c.query(`select payout_usd::text,source_post_url,receipt_media_url,supporting_source_url,evidence_type from x_rewards.payouts where creator_key=$1 and payout_cycle=$2 for update`,args);

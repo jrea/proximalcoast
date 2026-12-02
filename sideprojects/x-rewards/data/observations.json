@@ -18,5 +18,10 @@
   {"creator":"OInvests","cycle":"2026-10-23","payoutUsd":101.08,"metric":"verified","count":262000,"kind":"reported_cycle","source":"https://x.com/OInvests/status/2113672324369244439"},
   {"creator":"kevinace","cycle":"2026-11-06","payoutUsd":127.55,"metric":"total","count":3200000,"kind":"reported_cycle","source":"https://x.com/kevinace/status/2118886159870734645"},
   {"creator":"beniduboss","cycle":"2026-11-20","payoutUsd":2969.51,"metric":"premium","count":15000000,"kind":"approximate","source":"https://x.com/beniduboss/status/2123868681218424887"},
-  {"creator":"beniduboss","cycle":"2026-11-20","payoutUsd":2969.51,"metric":"total","count":35000000,"kind":"approximate","source":"https://x.com/beniduboss/status/2123868681218424887"}
+  {"creator":"beniduboss","cycle":"2026-11-20","payoutUsd":2969.51,"metric":"total","count":35000000,"kind":"approximate","source":"https://x.com/beniduboss/status/2123868681218424887"},
+  {"creator":"timoassi","cycle":"2026-11-20","payoutUsd":750.81,"metric":"verified","count":838065,"start":"2026-11-04","end":"2026-11-17","kind":"exact","source":"https://x.com/timoassi/status/2124049784591806608/photo/2"},
+  {"creator":"glitch_catAI","cycle":"2026-11-20","payoutUsd":63.42,"metric":"verified","count":1090441,"start":"2026-11-04","end":"2026-11-17","kind":"exact","source":"https://x.com/glitch_catAI/status/2123971168323739765/photo/1"},
+  {"creator":"vanshu","cycle":"2026-11-20","payoutUsd":154.4,"metric":"verified","count":300000,"kind":"reported_cycle","source":"https://x.com/vanshu/status/2124046164970594578"},
+  {"creator":"nightbeatsdrop","cycle":"2026-11-20","payoutUsd":70.63,"metric":"verified","count":109000,"kind":"reported_cycle","source":"https://x.com/nightbeatsdrop/status/2123870872377401429"},
+  {"creator":"Dfw_Ashh","cycle":"2026-11-20","payoutUsd":41.04,"metric":"verified","count":49000,"kind":"reported_cycle","source":"https://x.com/Dfw_Ashh/status/2124050453025501379"}
 ]

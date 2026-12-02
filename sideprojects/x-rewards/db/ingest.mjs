@@ -34,12 +34,12 @@ const dsn=process.env.X_REWARDS_ADMIN_DATABASE_URL;
 if(!dsn){console.log(`Validated ${entries.length} ingestion events (dry run, no database write).`);process.exit(0);}
 const url=new URL(dsn);
 const remote=url.hostname.endsWith('.thenile.dev');
-if(remote?(decodeURIComponent(url.pathname)!=='/x_creator'||url.hostname!==process.env.X_REWARDS_NILE_HOST):!['localhost','127.0.0.1','[::1]'].includes(url.hostname))throw Error('Only approved x_creator or a loopback test DB is allowed.');
+if(remote?(!['/x_rewards','/x_creator'].includes(decodeURIComponent(url.pathname))||url.hostname!==process.env.X_REWARDS_NILE_HOST):!['localhost','127.0.0.1','[::1]'].includes(url.hostname))throw Error('Only approved dedicated x_rewards/x_creator or a loopback test DB is allowed.');
 const client=new pg.Client({connectionString:dsn,ssl:remote?{rejectUnauthorized:true}:undefined,connectionTimeoutMillis:6000,statement_timeout:10000});
 try{
  await client.connect();
  const {rows:[target]}=await client.query('select current_database() db');
- if(remote&&![url.hostname.split('.')[0],'x_creator'].includes(target.db))throw Error('Unexpected database.');
+ if(remote&&![url.hostname.split('.')[0],'x_rewards','x_creator'].includes(target.db))throw Error('Unexpected database.');
  await client.query('BEGIN');
  await client.query(await readFile(new URL('./ingestion.sql',import.meta.url),'utf8'));
  const saved=await client.query('insert into x_rewards.ingestion_runs values($1,$2,$3,$4,$5) on conflict (id) do nothing returning id',[batch.id,batch.startedAt,batch.finishedAt,batch.reviewer,digest]);

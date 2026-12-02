@@ -6,7 +6,7 @@ if (!dsn) throw Error('Set X_REWARDS_ADMIN_DATABASE_URL in the process environme
 const url=new URL(dsn);
 const remote=url.hostname.endsWith('.thenile.dev');
 const databaseName=decodeURIComponent(url.pathname.slice(1));
-if (remote && databaseName!=='meatspace' && !(databaseName==='x_creator'&&url.hostname===process.env.X_REWARDS_NILE_HOST)) throw Error('Remote sync is limited to the approved meatspace database.');
+if (remote && databaseName!=='meatspace' && !(['x_rewards','x_creator'].includes(databaseName)&&url.hostname===process.env.X_REWARDS_NILE_HOST)) throw Error('Remote sync is limited to the approved dedicated database.');
 const snapshot=await loadSnapshot();
 const client=new pg.Client({connectionString:dsn,ssl:remote?{rejectUnauthorized:true}:undefined,connectionTimeoutMillis:6000,statement_timeout:10000});
 const write=async(table,columns,rows,types,keyColumns)=>{

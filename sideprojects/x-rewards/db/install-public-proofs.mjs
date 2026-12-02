@@ -9,13 +9,13 @@ const client=new pg.Client({connectionString:dsn,ssl:{rejectUnauthorized:true},c
 try{
  await client.connect();
  const {rows:[target]}=await client.query('select current_database() db');
- if(![url.hostname.split('.')[0],'x_creator'].includes(target.db))throw Error('Unexpected database.');
+ if(![url.hostname.split('.')[0],'x_rewards','x_creator'].includes(target.db))throw Error('Unexpected database.');
  await client.query('BEGIN');
  await client.query(await read('./003_public_proofs.sql'));
  const baseline=JSON.parse(await read('../data/leaderboard.json'));
  for(const o of baseline){
    const proof={...o,amountCents:Math.round(o.payoutUsd*100),impressions:o.verifiedImpressions,screenshotsReviewed:true,metric:'verified'};
-   await storeApprovedProof(client,approvedProof(proof,normalizeStatus(o.payoutProof).statusId,normalizeStatus(o.impressionsProof).statusId),'2026-11-23');
+   await storeApprovedProof(client,approvedProof(proof,normalizeStatus(o.payoutProof).statusId,normalizeStatus(o.impressionsProof).statusId),o.publishedOn??'2026-11-23');
  }
  await client.query('COMMIT');
  console.log('Migrated '+baseline.length+' verified baseline proofs without changing payout facts.');

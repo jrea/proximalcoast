@@ -6,15 +6,15 @@ import {rangeFor,estimate,benchmarkObservations,dollarsPerThousand} from '../pub
 const snapshot=await loadSnapshot();
 const approx=(actual,expected)=>assert.ok(Math.abs(actual-expected)<.000001,[actual,expected].join(' ≠ '));
 test('canonical archive remains independently reproducible',()=>{
- assert.equal(snapshot.payouts.length,465);
- assert.equal(new Set(snapshot.payouts.map(x=>x.creator_handle.toLowerCase()+':'+x.payout_cycle)).size,465);
- assert.equal(snapshot.observations.length,20);
+ assert.equal(snapshot.payouts.length,476);
+ assert.equal(new Set(snapshot.payouts.map(x=>x.creator_handle.toLowerCase()+':'+x.payout_cycle)).size,476);
+ assert.equal(snapshot.observations.length,25);
  assert.equal(csvText(snapshot.payouts).trimEnd().split('\r\n').length,snapshot.payouts.length+1);
 });
 test('verified range uses only audited exact-window observations',()=>{
  const rate=rangeFor(snapshot.observations,'verified');
- assert.equal(rate.sampleCount,8);assert.equal(rate.creatorCount,4);
- approx(rate.min,.430872);approx(rate.median,.652326);approx(rate.max,.796312);
+ assert.equal(rate.sampleCount,10);assert.equal(rate.creatorCount,6);
+ approx(rate.min,.058160);approx(rate.median,.652326);approx(rate.max,.895885);
  assert.equal(rate.creatorSpecific,false);
 });
 test('total impressions are separate and Denche falls back to cohort',()=>{
@@ -45,8 +45,25 @@ test('Denche November 20 links payout screenshot without using the reported coun
  assert.equal(dollarsPerThousand(observation).toFixed(2),'1.73');
  const {rows}=await allPublicProofs(snapshot);
  const cohort=benchmarkObservations(snapshot.observations,snapshot.payouts,rows);
- assert.equal(rangeFor(cohort,'verified').sampleCount,7);
+ assert.equal(rangeFor(cohort,'verified').sampleCount,9);
  assert.ok(!cohort.includes(observation));
  assert.ok(!rows.some(r=>r.creator==='Denche2005'&&r.cycle==='2026-11-20'));
  assert.equal(snapshot.historical.find(r=>r.creator==='Denche2005').payoutUsd,2639.84);
+});
+
+test('Manxlab November 6 is payout-only; unfiltered 2.3M chart is not a verified denominator', async ()=>{
+ const payout=snapshot.payouts.find(r=>r.creator_handle==='manxlab'&&r.payout_cycle==='2026-11-06');
+ assert.equal(payout.payout_usd,'1187.91');
+ assert.equal(payout.receipt_media_url,'https://x.com/manxlab/status/2125598630006477123/photo/4');
+ assert.ok(!snapshot.observations.some(r=>r.creator.toLowerCase()==='manxlab'));
+ assert.ok(!(await allPublicProofs(snapshot)).rows.some(r=>r.creator==='manxlab'));
+});
+
+test('December 1 audited batch includes timoassi and glitch_catAI verified pairs and keeps reported-only cycles out of benchmark', async ()=>{
+ const {rows}=await allPublicProofs(snapshot);
+ assert.ok(rows.some(r=>r.creator==='timoassi'&&r.cycle==='2026-11-20'&&r.verifiedImpressions===838065));
+ assert.ok(rows.some(r=>r.creator==='glitch_catAI'&&r.cycle==='2026-11-20'&&r.verifiedImpressions===1090441));
+ for (const handle of ['vanshu','nightbeatsdrop','Dfw_Ashh','buildwithdk','ElonsBlueBird','Ionkosm']) {
+  assert.ok(!rows.some(r=>r.creator===handle));
+ }
 });

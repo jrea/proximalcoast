@@ -18,7 +18,7 @@ const client=new pg.Client({connectionString:dsn,ssl:{rejectUnauthorized:true},c
 try{
  await client.connect();
  const {rows:[db]}=await client.query('select current_database() db');
- if(![target.hostname.split('.')[0],'x_creator'].includes(db.db))throw Error('Unexpected database identity.');
+ if(![target.hostname.split('.')[0],'x_rewards','x_creator'].includes(db.db))throw Error('Unexpected database identity.');
  await client.query('begin');
  const result=await client.query('insert into x_rewards.payouts values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) on conflict do nothing',tuple);
  const {rowCount}=await client.query("select 1 from x_rewards.payouts where creator_key=$1 and creator_handle=$2 and payout_cycle=$3 and payout_usd=$4 and source_post_url=$5 and source_post_utc=$6 and source_post_views is not distinct from $7 and creator_follower_snapshot is not distinct from $8 and followers_observed_date is not distinct from $9 and receipt_media_url=$10 and supporting_source_url=$11 and evidence_type=$12",[...tuple]);

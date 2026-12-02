@@ -10,12 +10,12 @@ const dsn=process.env.X_REWARDS_BACKUP_DATABASE_URL;
 if(!dsn)throw Error('Inject the backup credential securely first.');
 const url=new URL(dsn), restore=process.argv[2]==='--verify-scratch';
 const local=['localhost','127.0.0.1','[::1]'].includes(url.hostname);
-if(restore?(!local||!decodeURIComponent(url.pathname).startsWith('/x_rewards_restore')):(!url.hostname.endsWith('.thenile.dev')||url.hostname!==process.env.X_REWARDS_NILE_HOST||url.pathname!=='/x_creator'))throw Error('Use x_creator for a backup, or an empty loopback x_rewards_restore database for validation.');
+if(restore?(!local||!decodeURIComponent(url.pathname).startsWith('/x_rewards_restore')):(!url.hostname.endsWith('.thenile.dev')||url.hostname!==process.env.X_REWARDS_NILE_HOST||!['/x_rewards','/x_creator'].includes(url.pathname)))throw Error('Use dedicated x_rewards/x_creator for a backup, or an empty loopback x_rewards_restore database for validation.');
 const client=new pg.Client({connectionString:dsn,ssl:local?undefined:{rejectUnauthorized:true},connectionTimeoutMillis:6000,statement_timeout:15000});
 try{
  await client.connect();
  const {rows:[r]}=await client.query('select current_database() db');
- if(!local&&![url.hostname.split('.')[0],'x_creator'].includes(r.db))throw Error('Unexpected database.');
+ if(!local&&![url.hostname.split('.')[0],'x_rewards','x_creator'].includes(r.db))throw Error('Unexpected database.');
  if(restore){
    const file=process.argv[3];
    if(!file)throw Error('Provide backup filename.');

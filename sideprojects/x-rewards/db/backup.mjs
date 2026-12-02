@@ -8,7 +8,7 @@ const dsn=process.env.X_REWARDS_BACKUP_DATABASE_URL;
 if(!dsn)throw Error('Inject the backup connection securely before running.');
 const url=new URL(dsn);
 const local=['localhost','127.0.0.1','[::1]'].includes(url.hostname);
-if(!local&&(!url.hostname.endsWith('.thenile.dev')||url.hostname!==process.env.X_REWARDS_NILE_HOST||decodeURIComponent(url.pathname)!=='/x_creator'))throw Error('Unexpected backup database target.');
+if(!local&&(!url.hostname.endsWith('.thenile.dev')||url.hostname!==process.env.X_REWARDS_NILE_HOST||!['/x_rewards','/x_creator'].includes(decodeURIComponent(url.pathname))))throw Error('Unexpected backup database target.');
 const dir=resolve(process.env.X_REWARDS_BACKUP_DIR||join(homedir(),'.local/share/x-rewards/backups'));
 const bins=process.env.X_REWARDS_PG_BIN;
 const tool=name=>bins?join(bins,name):name;

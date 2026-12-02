@@ -25,10 +25,10 @@ test('rank is per payout cycle and exports only normalized fields',async()=>{
   assert.ok(!('decision' in result.rows[0]));
   assert.match(csvLeaderboard(result.rows),/1,KxeSHkstW453827,2026-10-23,576.49,1294196/);
   assert.deepEqual((await leaderboard('2026-10-09')).rows.map(r=>r.creator),['yoppy_cyber']);
-  assert.deepEqual((await leaderboard('2026-11-20')).rows.map(r=>r.creator),['RyDawg42']);
+  assert.deepEqual((await leaderboard('2026-11-20')).rows.map(r=>r.creator),['timoassi','RyDawg42','glitch_catAI']);
   const all=await leaderboard();
-  assert.deepEqual(all.rows.map(r=>r.payoutUsd),[576.49,322.88,214.61,212.71,138.72]);
-  assert.equal((await Promise.all(all.cycles.map(x=>leaderboard(x)))).flatMap(x=>x.rows).length,7);
+  assert.deepEqual(all.rows.map(r=>r.payoutUsd),[750.81,576.49,322.88,214.61,212.71]);
+  assert.equal((await Promise.all(all.cycles.map(x=>leaderboard(x)))).flatMap(x=>x.rows).length,9);
 });
 test('ranks by payout descending, not verified impressions',()=>{
   const row=observations.find(r=>r.creator==='ofBleuMoon');
@@ -53,7 +53,8 @@ test('submission input canonicalizes X status IDs without accepting arbitrary co
 
 import {joinPayoutProofs} from '../public/metrics.mjs';
 test('badge attaches only to the exact creator, payout cycle and amount',async()=>{
-  const [{rows:[proof]}]=await Promise.all([leaderboard('2026-11-20')]);
+  const {rows}=await leaderboard('2026-11-20');
+  const proof=rows.find(r=>r.creator==='RyDawg42');
   const row={creator_handle:'ryDAWG42',payout_cycle:'2026-11-20',payout_usd:'120.30'};
   const ledger=[row,{...row,payout_cycle:'2026-11-06'},{...row,creator_handle:'AnotherHandle'},{...row,payout_usd:'120.31'}];
   assert.deepEqual(joinPayoutProofs(ledger,[proof]).map(r=>!!r.proof),[true,false,false,false]);
@@ -66,10 +67,10 @@ test('benchmark excludes dated observations without both approved screenshot pro
   const {payouts}=await loadSnapshot();
   const cohort=benchmarkObservations(observations,payouts,rows);
   const result=rangeFor(cohort,'verified');
-  assert.equal(result.sampleCount,7);
-  assert.equal(result.creatorCount,4);
-  assert.equal(Math.round(result.min*100),45);
-  assert.equal(Math.round(result.max*100),80);
+  assert.equal(result.sampleCount,9);
+  assert.equal(result.creatorCount,6);
+  assert.equal(Math.round(result.min*100),6);
+  assert.equal(Math.round(result.max*100),90);
   assert.equal(Math.round(result.median*1000),670);
   assert.ok(!cohort.some(o=>o.creator==='yoppy_cyber'&&o.cycle==='2026-11-20'));
   assert.equal(rangeFor(cohort,'total'),null);

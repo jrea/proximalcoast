@@ -40,7 +40,10 @@ export async function POST(req: NextRequest) {
   try {
     const store = submissionStore();
     if (store) {
-      const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || undefined;
+      const ip =
+        req.headers.get("x-real-ip")?.trim() ||
+        req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        undefined;
       const outcome = await store.enqueue(submission, ip);
       if (outcome === "accepted") {
         return NextResponse.json({ status: "queued" }, { status: 202, headers: NO_STORE });

@@ -6,8 +6,8 @@ import {rangeFor,estimate,benchmarkObservations,dollarsPerThousand} from '../pub
 const snapshot=await loadSnapshot();
 const approx=(actual,expected)=>assert.ok(Math.abs(actual-expected)<.000001,[actual,expected].join(' ≠ '));
 test('canonical archive remains independently reproducible',()=>{
- assert.equal(snapshot.payouts.length,609);
- assert.equal(new Set(snapshot.payouts.map(x=>x.creator_handle.toLowerCase()+':'+x.payout_cycle)).size,609);
+ assert.equal(snapshot.payouts.length,614);
+ assert.equal(new Set(snapshot.payouts.map(x=>x.creator_handle.toLowerCase()+':'+x.payout_cycle)).size,614);
  assert.equal(snapshot.observations.length,62);
  assert.equal(csvText(snapshot.payouts).trimEnd().split('\r\n').length,snapshot.payouts.length+1);
 });

@@ -65,13 +65,22 @@
 .vchart{margin:14px 0 6px;border:1px solid #1e3142;border-radius:14px;background:linear-gradient(180deg,#060c13 0%,#09131e 100%);overflow-x:auto;overflow-y:visible}
 .vchart-inner{min-width:580px;padding:18px 18px 16px}
 .vchart-body{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
-.vchart-axis{position:relative;margin-top:36px;height:216px;font:600 .72rem ui-monospace,monospace;color:#6f889f;font-variant-numeric:tabular-nums;user-select:none}
+.vchart-axis{position:relative;margin-top:44px;height:216px;font:600 .72rem ui-monospace,monospace;color:#6f889f;font-variant-numeric:tabular-nums;user-select:none}
 .vchart-tick{position:absolute;right:6px;transform:translateY(-50%);white-space:nowrap}
-.vchart-grid{position:absolute;top:36px;left:60px;right:0;height:216px;pointer-events:none}
+.vchart-grid{position:absolute;top:44px;left:60px;right:0;height:216px;pointer-events:none}
 .vchart-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(111,136,159,.22)}
 .vchart-line.is-zero{border-top:1px solid #2b4257}
 .vchart-cols{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:clamp(8px,1.8vw,18px);position:relative;z-index:1}
-.vbar-col{display:flex;flex-direction:column;min-width:0}
+.vbar-col{display:flex;flex-direction:column;min-width:0;padding:8px 5px;border-radius:11px;border:1px solid transparent;transition:opacity .15s ease,border-color .15s ease,background .15s ease}
+.vchart-cols.has-match .vbar-col:not(.is-match){opacity:.8}
+.vchart-cols.has-match .vbar-col:not(.is-match):hover{opacity:1}
+.vbar-col.is-match{background:linear-gradient(180deg,rgba(86,186,255,.11) 0%,rgba(29,155,240,.03) 100%);border-color:rgba(86,186,255,.45);box-shadow:0 0 24px rgba(29,155,240,.14)}
+.vbar-col.is-match.is-caution{background:linear-gradient(180deg,rgba(245,197,66,.12) 0%,rgba(245,197,66,.02) 100%);border-color:rgba(245,197,66,.5);box-shadow:0 0 22px rgba(245,197,66,.12)}
+.vbar-delta{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font:700 .71rem ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vbar-delta.is-plus{background:rgba(52,211,153,.13);color:#6ee7b7;border:1px solid rgba(52,211,153,.32)}
+.vbar-delta.is-minus{background:rgba(148,163,184,.12);color:#b6c6d6;border:1px solid rgba(148,163,184,.26)}
+.vbar-delta.is-self{background:rgba(86,186,255,.18);color:#9ce0ff;border:1px solid rgba(86,186,255,.45)}
+.vbar-col.is-caution .vbar-delta.is-self{background:rgba(245,197,66,.18);color:#f7d164;border-color:rgba(245,197,66,.45)}
 .vbar-stage{height:252px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 2px}
 .vbar-val{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-bottom:7px;font-size:clamp(.86rem,1.45vw,1.06rem);font-weight:820;color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:-.025em;white-space:nowrap}
 .vbar-col.is-leader .vbar-val{color:#9ce0ff}
@@ -155,7 +164,7 @@
   <noscript><p>The calculator requires JavaScript. The payout CSV and methodology are available without it.</p></noscript>
 </main>
 <footer class="wrap"><a href="/methodology.txt">Methodology</a> · <a href="/payouts.csv">Download CSV</a> · <a href="https://help.x.com/en/using-x/original-content-rewards">X’s program rules</a><p class="note foot credit">Research from <a href="https://proximalcoast.com/"><img src="/proximal-coast-mark.svg" alt="" width="26" height="26">Proximal Coast</a></p></footer>
-<script type="module" src="/app.mjs?v=3"></script><dialog id="submit-payout-dialog" aria-labelledby="submit-payout-title">
+<script type="module" src="/app.mjs?v=4"></script><dialog id="submit-payout-dialog" aria-labelledby="submit-payout-title">
   <h2 id="submit-payout-title">Submit your payout</h2>
   <p>Link the public X posts that show the payout and matching verified impressions. Use the same link twice if both screenshots are in one post.</p>
   <form id="submit-links">

@@ -160,10 +160,9 @@ function paintPayouts(data){
     panel.append(sum,box);
     return panel;
   }
-  function renderChart(rows,slice,start){
+  function renderChart(rows,slice,start,focus=null){
     const plotHeight=216;
-    const scalePool=sort.value==='low'?slice:rows;
-    const rawMax=Math.max(1,...scalePool.map(r=>Number(r.payout_usd)));
+    const rawMax=Math.max(1,...slice.map(r=>Number(r.payout_usd)));
     const axisMax=niceCeil(rawMax);
     const topAmt=rows.length?Number(rows[0].payout_usd):0;
 
@@ -184,7 +183,7 @@ function paintPayouts(data){
       grid.append(line);
     }
 
-    const cols=tag('ol',undefined,'vchart-cols');
+    const cols=tag('ol',undefined,'vchart-cols'+(focus?' has-match':''));
     cols.style.setProperty('--cols',String(Math.min(5,Math.max(1,slice.length))));
 
     slice.forEach((r,idx)=>{
@@ -192,8 +191,9 @@ function paintPayouts(data){
       const amt=Number(r.payout_usd);
       const barPx=Math.max(6,Math.round((amt/axisMax)*plotHeight));
       const caution=cautionInfo(r);
-      const isLeader=rank===1&&sort.value==='high';
-      const colClass='vbar-col'+(isLeader?' is-leader':'')+(r.proof?' is-verified':'')+(caution?' is-caution':'');
+      const isMatch=focus!==null&&idx===focus.offset;
+      const isLeader=!focus&&rank===1&&sort.value==='high';
+      const colClass='vbar-col'+(isMatch?' is-match':'')+(isLeader?' is-leader':'')+(r.proof?' is-verified':'')+(caution?' is-caution':'');
       const li=tag('li',undefined,colClass);
 
       const stage=tag('div',undefined,'vbar-stage');
@@ -216,6 +216,16 @@ function paintPayouts(data){
       handleEl.title='@'+r.creator_handle;
       foot.append(head,handleEl);
 
+      if(focus){
+        if(isMatch){
+          foot.append(tag('span','Match · #'+rank,'vbar-delta is-self'));
+        }else{
+          const diff=amt-focus.amount;
+          const sign=diff>=0?'+':'-';
+          foot.append(tag('span',sign+dollars.format(Math.abs(diff)),'vbar-delta '+(diff>0?'is-plus':'is-minus')));
+        }
+      }
+
       if(r.proof){
         const perK=amt/(r.proof.verifiedImpressions/1000);
         foot.append(badge(r.proof,true));
@@ -223,7 +233,7 @@ function paintPayouts(data){
       }else if(caution){
         foot.append(trustBadge(caution,r));
         foot.append(tag('span',caution.shortNote,'vbar-sub is-caution'));
-      }else{
+      }else if(!focus){
         const obs=obsByKey.get(r.creator_handle.toLowerCase()+':'+r.payout_cycle);
         if(obs&&obs.metric==='verified'){
           const perK=amt/(obs.count/1000);
@@ -254,10 +264,9 @@ function paintPayouts(data){
     inner.append(body);
     chart.replaceChildren(inner);
   }
-  function renderTable(slice,start){
+  function renderTable(entries){
     const frag=document.createDocumentFragment();
-    slice.forEach((r,idx)=>{
-      const rank=start+idx+1;
+    entries.forEach(({row:r,rank})=>{
       const caution=cautionInfo(r);
       const tr=tag('tr'), source=tag('td'), th=tag('th');th.scope='row';
       const handle=tag('div',undefined,'who');handle.append(creatorLink(r.creator_handle));
@@ -278,22 +287,63 @@ function paintPayouts(data){
   function update(){
     const size=view==='chart'?5:10;
     const key=q.value.trim().toLowerCase().replace(/^@/,'');
-    const rows=ledger.filter(r=>r.creator_handle.toLowerCase().includes(key)&&(!by.value||r.payout_cycle===by.value)&&(!verified.checked||r.proof));
+    if(btnChart&&btnTable){
+      btnChart.setAttribute('aria-pressed',String(view==='chart'));
+      btnTable.setAttribute('aria-pressed',String(view==='table'));
+    }
+    if(key){
+      const pool=ledger.filter(r=>!verified.checked||r.proof);
+      pool.sort((a,b)=>(Number(b.payout_usd)-Number(a.payout_usd))||b.payout_cycle.localeCompare(a.payout_cycle)||a.creator_handle.localeCompare(b.creator_handle));
+      let matchIndices=[];
+      for(let i=0;i<pool.length;i++)if(pool[i].creator_handle.toLowerCase()===key)matchIndices.push(i);
+      if(!matchIndices.length)for(let i=0;i<pool.length;i++)if(pool[i].creator_handle.toLowerCase().startsWith(key))matchIndices.push(i);
+      if(!matchIndices.length)for(let i=0;i<pool.length;i++)if(pool[i].creator_handle.toLowerCase().includes(key))matchIndices.push(i);
+      if(!matchIndices.length){
+        if(chart)chart.hidden=true;
+        wrap.hidden=true;
+        out.textContent='No '+(verified.checked?'verified ':'')+'payouts found for "@'+key+'" across all cycles.';
+        prev.disabled=true;next.disabled=true;
+        return;
+      }
+      if(view==='chart'&&chart){
+        if(page>=matchIndices.length)page=matchIndices.length-1;
+        const focusIdx=matchIndices[page];
+        const focusRow=pool[focusIdx];
+        let winStart=Math.max(0,focusIdx-2);
+        let winEnd=Math.min(pool.length,winStart+5);
+        if(winEnd-winStart<5)winStart=Math.max(0,winEnd-5);
+        const slice=pool.slice(winStart,winEnd);
+        renderChart(pool,slice,winStart,{offset:focusIdx-winStart,amount:Number(focusRow.payout_usd)});
+        chart.hidden=false;wrap.hidden=true;
+        const scope=verified.checked?'verified payouts':'all cycles';
+        const multi=matchIndices.length>1?' · match '+(page+1)+' of '+matchIndices.length:'';
+        out.textContent='@'+focusRow.creator_handle+' ('+fmtDate(focusRow.payout_cycle)+') is #'+(focusIdx+1)+' of '+integer.format(pool.length)+' ('+scope+') · ±2 by payout'+multi+'.';
+        prev.disabled=page===0;next.disabled=page>=matchIndices.length-1;
+      }else{
+        const maxPage=Math.max(0,Math.ceil(matchIndices.length/size)-1);
+        if(page>maxPage)page=maxPage;
+        const start=page*size,end=Math.min(start+size,matchIndices.length);
+        const entries=matchIndices.slice(start,end).map(i=>({row:pool[i],rank:i+1}));
+        renderTable(entries);
+        if(chart)chart.hidden=true;wrap.hidden=false;
+        const scope=verified.checked?'verified payouts':'all cycles';
+        out.textContent='Showing '+(start+1)+'–'+end+' of '+integer.format(matchIndices.length)+' matches across '+integer.format(pool.length)+' ('+scope+').';
+        prev.disabled=page===0;next.disabled=end>=matchIndices.length;
+      }
+      return;
+    }
+    const rows=ledger.filter(r=>(!by.value||r.payout_cycle===by.value)&&(!verified.checked||r.proof));
     const direction=sort.value==='high'?-1:sort.value==='low'?1:0;
     rows.sort((a,b)=>direction*(Number(a.payout_usd)-Number(b.payout_usd))||b.payout_cycle.localeCompare(a.payout_cycle)||a.creator_handle.localeCompare(b.creator_handle));
     const maxPage=Math.max(0,Math.ceil(rows.length/size)-1);
     if(page>maxPage)page=maxPage;
     const start=page*size,end=Math.min(start+size,rows.length),slice=rows.slice(start,end);
-    if(btnChart&&btnTable){
-      btnChart.setAttribute('aria-pressed',String(view==='chart'));
-      btnTable.setAttribute('aria-pressed',String(view==='table'));
-    }
     if(view==='chart'&&chart){
       renderChart(rows,slice,start);
       chart.hidden=!rows.length;
       wrap.hidden=true;
     }else{
-      renderTable(slice,start);
+      renderTable(slice.map((row,idx)=>({row,rank:start+idx+1})));
       if(chart)chart.hidden=true;
       wrap.hidden=!rows.length;
     }

@@ -56,5 +56,9 @@
   {"creator":"LasmelloBall","cycle":"2026-12-04","payoutUsd":32.7,"metric":"verified","count":250000,"kind":"reported_cycle","source":"https://x.com/LasmelloBall/status/2128934884974493959"},
   {"creator":"ImGauravYadav9","cycle":"2026-12-04","payoutUsd":30.04,"metric":"verified","count":179700,"kind":"rolling14","source":"https://x.com/ImGauravYadav9/status/2128920101043024029"},
   {"creator":"gihuboy","cycle":"2026-12-04","payoutUsd":660.64,"metric":"total","count":39706000,"kind":"rolling14","source":"https://x.com/gihuboy/status/2128938531796193592"},
-  {"creator":"cmsinvests","cycle":"2026-12-04","payoutUsd":3305.06,"metric":"total","count":22100000,"kind":"rolling14","source":"https://x.com/cmsinvests/status/2128920391888355380"}
+  {"creator":"cmsinvests","cycle":"2026-12-04","payoutUsd":3305.06,"metric":"total","count":22100000,"kind":"rolling14","source":"https://x.com/cmsinvests/status/2128920391888355380"},
+  {"creator":"0xHvdes","cycle":"2026-12-04","payoutUsd":1689.48,"metric":"verified","count":680000,"kind":"reported_cycle","source":"https://x.com/0xHvdes/status/2128924394663841997"},
+  {"creator":"0xHvdes","cycle":"2026-12-04","payoutUsd":1689.48,"metric":"total","count":4000000,"kind":"reported_cycle","source":"https://x.com/0xHvdes/status/2128924394663841997"},
+  {"creator":"0427SMtieshou","cycle":"2026-12-04","payoutUsd":1635.17,"metric":"verified","count":1482000,"kind":"reported_cycle","source":"https://x.com/0427SMtieshou/status/2128918009540718949"},
+  {"creator":"buildwithdk","cycle":"2026-12-04","payoutUsd":847.96,"metric":"verified","count":575000,"kind":"reported_cycle","source":"https://x.com/buildwithdk/status/2128972615108718773"}
 ]

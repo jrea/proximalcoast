@@ -26,9 +26,10 @@ test('rank is per payout cycle and exports only normalized fields',async()=>{
   assert.match(csvLeaderboard(result.rows),/1,KxeSHkstW453827,2026-10-23,576.49,1294196/);
   assert.deepEqual((await leaderboard('2026-10-09')).rows.map(r=>r.creator),['yoppy_cyber']);
   assert.deepEqual((await leaderboard('2026-11-20')).rows.map(r=>r.creator),['timoassi','RyDawg42','glitch_catAI']);
+  assert.deepEqual((await leaderboard('2026-12-04')).rows.map(r=>r.creator),['rosshacx']);
   const all=await leaderboard();
-  assert.deepEqual(all.rows.map(r=>r.payoutUsd),[750.81,576.49,322.88,214.61,212.71]);
-  assert.equal((await Promise.all(all.cycles.map(x=>leaderboard(x)))).flatMap(x=>x.rows).length,9);
+  assert.deepEqual(all.rows.map(r=>r.payoutUsd),[750.81,588.65,576.49,322.88,214.61]);
+  assert.equal((await Promise.all(all.cycles.map(x=>leaderboard(x)))).flatMap(x=>x.rows).length,10);
 });
 test('ranks by payout descending, not verified impressions',()=>{
   const row=observations.find(r=>r.creator==='ofBleuMoon');
@@ -67,11 +68,11 @@ test('benchmark excludes dated observations without both approved screenshot pro
   const {payouts}=await loadSnapshot();
   const cohort=benchmarkObservations(observations,payouts,rows);
   const result=rangeFor(cohort,'verified');
-  assert.equal(result.sampleCount,9);
-  assert.equal(result.creatorCount,6);
+  assert.equal(result.sampleCount,10);
+  assert.equal(result.creatorCount,7);
   assert.equal(Math.round(result.min*100),6);
   assert.equal(Math.round(result.max*100),90);
-  assert.equal(Math.round(result.median*1000),670);
+  assert.equal(Math.round(result.median*1000),719);
   assert.ok(!cohort.some(o=>o.creator==='yoppy_cyber'&&o.cycle==='2026-11-20'));
   assert.equal(rangeFor(cohort,'total'),null);
 });

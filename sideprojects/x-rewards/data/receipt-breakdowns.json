@@ -8,8 +8,16 @@
     "amountCents": 12375,
     "receiptTotalCents": 72375,
     "excluded": [
-      {"program": "Grok Bot template rewards", "cycle": "2026-11-10", "amountCents": 30000},
-      {"program": "Grok Bot template rewards", "cycle": "2026-11-23", "amountCents": 30000}
+      {
+        "program": "Grok Bot template rewards",
+        "cycle": "2026-11-10",
+        "amountCents": 30000
+      },
+      {
+        "program": "Grok Bot template rewards",
+        "cycle": "2026-11-23",
+        "amountCents": 30000
+      }
     ],
     "payoutProof": "https://x.com/ashleyschendel/status/2124949578537669025/photo/1",
     "creatorContext": "https://x.com/ashleyschendel/status/2124949578537669025"
@@ -103,5 +111,33 @@
     "amountCents": 4104,
     "payoutProof": "https://x.com/Dfw_Ashh/status/2124050453025501379/photo/1",
     "creatorContext": "https://x.com/Dfw_Ashh/status/2124050453025501379"
+  },
+  {
+    "creator": "ashleyschendel",
+    "cycle": "2026-12-04",
+    "reviewedOcrLine": true,
+    "currency": "USD",
+    "scope": "mixed",
+    "amountCents": 18769,
+    "receiptTotalCents": 91144,
+    "excluded": [
+      {
+        "program": "Prior Nov 20 payout",
+        "cycle": "2026-11-20",
+        "amountCents": 12375
+      },
+      {
+        "program": "Grok Bot template rewards",
+        "cycle": "2026-11-23",
+        "amountCents": 30000
+      },
+      {
+        "program": "Grok Bot template rewards",
+        "cycle": "2026-11-10",
+        "amountCents": 30000
+      }
+    ],
+    "payoutProof": "https://x.com/ashleyschendel/status/2128935647906001215/photo/1",
+    "creatorContext": "https://x.com/ashleyschendel/status/2128935647906001215"
   }
 ]

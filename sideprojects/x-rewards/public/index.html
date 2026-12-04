@@ -53,7 +53,66 @@
   .estimator-controls button{padding-inline:13px}
 }
 .board{margin-top:14px}
-.payout-banner{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;background:#102940;border:1px solid #32638b;border-radius:10px;padding:9px 14px;margin-top:15px}.payout-banner h2{font-size:clamp(1.05rem,3vw,1.6rem);letter-spacing:-.02em;margin:0}.payout-banner strong{font-size:clamp(1.1rem,3vw,1.65rem);color:var(--lime)}.payout-banner span{color:var(--dim);font-size:.77rem;margin-left:4px}.credit,.credit a{display:flex;align-items:center;gap:8px}.credit img{background:#13212b;border-radius:4px;padding:2px}.creator-profile{color:var(--ink);font-weight:750;text-decoration:none}.creator-profile:hover{color:var(--lime)}</style><link rel="stylesheet" href="/submit.css"><link rel="icon" href="/proximal-coast-icon-v3.svg" type="image/svg+xml" sizes="any">
+.payout-banner{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;background:#102940;border:1px solid #32638b;border-radius:10px;padding:9px 14px;margin-top:15px}.payout-banner h2{font-size:clamp(1.05rem,3vw,1.6rem);letter-spacing:-.02em;margin:0}.payout-banner strong{font-size:clamp(1.1rem,3vw,1.65rem);color:var(--lime)}.payout-banner span{color:var(--dim);font-size:.77rem;margin-left:4px}.credit,.credit a{display:flex;align-items:center;gap:8px}.credit img{background:#13212b;border-radius:4px;padding:2px}.creator-profile{color:var(--ink);font-weight:750;text-decoration:none}.creator-profile:hover{color:var(--lime)}
+.board-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.view-switch{display:inline-flex;align-items:center;padding:3px;border:1px solid #2a3e50;border-radius:999px;background:#060c12;gap:2px}
+.view-switch button{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--dim);font-size:.82rem;font-weight:700;line-height:1;min-height:34px;transition:background .15s ease,color .15s ease}
+.view-switch button:hover{color:var(--ink)}
+.view-switch button[aria-pressed="true"]{background:#1d9bf0;color:#05131e}
+.legend-item{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.legend-verified{color:#6bc6ff;font-weight:700}
+.legend-caution{color:#f7d164;font-weight:700}
+.vchart{margin:14px 0 6px;border:1px solid #1e3142;border-radius:14px;background:linear-gradient(180deg,#060c13 0%,#09131e 100%);overflow-x:auto;overflow-y:visible}
+.vchart-inner{min-width:580px;padding:18px 18px 16px}
+.vchart-body{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
+.vchart-axis{position:relative;margin-top:36px;height:216px;font:600 .72rem ui-monospace,monospace;color:#6f889f;font-variant-numeric:tabular-nums;user-select:none}
+.vchart-tick{position:absolute;right:6px;transform:translateY(-50%);white-space:nowrap}
+.vchart-grid{position:absolute;top:36px;left:60px;right:0;height:216px;pointer-events:none}
+.vchart-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(111,136,159,.22)}
+.vchart-line.is-zero{border-top:1px solid #2b4257}
+.vchart-cols{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:clamp(8px,1.8vw,18px);position:relative;z-index:1}
+.vbar-col{display:flex;flex-direction:column;min-width:0}
+.vbar-stage{height:252px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 2px}
+.vbar-val{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-bottom:7px;font-size:clamp(.86rem,1.45vw,1.06rem);font-weight:820;color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:-.025em;white-space:nowrap}
+.vbar-col.is-leader .vbar-val{color:#9ce0ff}
+.vbar-col.is-caution .vbar-val{color:#f7d164}
+.vbar-val svg{flex-shrink:0}
+.vbar-bar{width:min(74%,82px);border-radius:8px 8px 2px 2px;min-height:6px;background:linear-gradient(180deg,#4ea9ea 0%,#1872b8 58%,#0d3e69 100%);box-shadow:inset 0 1px 0 rgba(190,234,255,.42);transition:height .34s cubic-bezier(.22,1,.36,1),filter .15s ease}
+.vbar-col:hover .vbar-bar{filter:brightness(1.1)}
+.vbar-col.is-verified .vbar-bar{background:linear-gradient(180deg,#7cd0ff 0%,#1d9bf0 48%,#0f538d 100%);box-shadow:inset 0 1px 0 rgba(220,244,255,.65),0 0 18px rgba(86,186,255,.22)}
+.vbar-col.is-leader:not(.is-caution) .vbar-bar{background:linear-gradient(180deg,#9ee2ff 0%,#26a3f4 46%,#1160a1 100%);box-shadow:inset 0 1px 0 rgba(235,249,255,.8),0 0 24px rgba(86,186,255,.32)}
+.vbar-col.is-caution .vbar-bar{background:repeating-linear-gradient(-45deg,rgba(245,197,66,.38),rgba(245,197,66,.38) 7px,rgba(245,197,66,.12) 7px,rgba(245,197,66,.12) 14px),linear-gradient(180deg,#3f3418 0%,#1a160b 100%);border:1px solid rgba(245,197,66,.65);border-bottom:0;box-shadow:inset 0 1px 0 rgba(255,232,163,.45)}
+.vbar-foot{padding-top:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0}
+.vbar-head{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;max-width:100%}
+.bar-rank{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:21px;padding:0 6px;border-radius:6px;font:700 .73rem ui-monospace,monospace;font-variant-numeric:tabular-nums;background:#101c28;color:#93a8bc;border:1px solid #223547}
+.bar-rank.rank-1{background:rgba(245,197,66,.16);color:#f7d164;border-color:rgba(245,197,66,.45)}
+.bar-rank.rank-2{background:rgba(203,213,225,.14);color:#e2e8f0;border-color:rgba(203,213,225,.35)}
+.bar-rank.rank-3{background:rgba(224,159,103,.15);color:#ebb280;border-color:rgba(224,159,103,.38)}
+.vbar-cycle{font-size:.71rem;color:#8fa5b8;white-space:nowrap}
+.vbar-handle{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem;line-height:1.25}
+.vbar-sub{font-size:.74rem;color:#9cb2c5;line-height:1.3;font-variant-numeric:tabular-nums}
+.vbar-sub.is-rate{color:#8ad2ff;font-weight:700}
+.vbar-sub.is-caution{color:#e8c76b;font-weight:650}
+.vbar-links{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:.74rem;margin-top:1px}
+.vbar-links a{color:#7fc4f5;text-decoration:none;font-weight:600}
+.vbar-links a:hover{text-decoration:underline;color:#bce2ff}
+.trust-badge{position:relative;font-size:.72rem;color:#f5c542}
+.trust-badge summary{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px solid rgba(245,197,66,.45);border-radius:999px;background:rgba(245,197,66,.11);color:#f7d164;font-weight:700;list-style:none;cursor:pointer;line-height:1.3;white-space:nowrap}
+.trust-badge summary::-webkit-details-marker{display:none}
+.trust-badge summary:hover{background:rgba(245,197,66,.2);border-color:rgba(245,197,66,.7)}
+.trust-badge .trust-note{display:grid;gap:5px;padding:10px 12px;margin-top:6px;width:min(280px,82vw);text-align:left;border:1px solid rgba(245,197,66,.38);border-radius:10px;background:#141109;color:#e6dcc0;font-size:.77rem;line-height:1.42;font-weight:400;box-shadow:0 12px 30px rgba(0,0,0,.62)}
+.trust-badge .trust-note strong{color:#f7d164;font-size:.78rem}
+.vbar-foot .proof-badge{position:relative;min-height:0}
+.vbar-foot .proof-badge summary{gap:4px;padding:2px 8px;border-radius:999px;background:rgba(29,155,240,.14);border-color:#3b7aa6;color:#7cd0ff;font-size:.72rem;line-height:1.3;white-space:nowrap}
+.vbar-foot .trust-badge .trust-note,.vbar-foot .proof-badge .proof-links{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);margin-top:0;z-index:30}
+.vbar-foot .proof-badge .proof-links{width:220px;padding:10px 12px;text-align:left;border:1px solid #35678c;border-radius:10px;background:#091724;color:#d6eaf8;font-size:.77rem;box-shadow:0 12px 30px rgba(0,0,0,.65)}
+.vbar-col:first-child .vbar-foot .trust-badge .trust-note,.vbar-col:first-child .vbar-foot .proof-badge .proof-links{left:0;transform:none}
+.vbar-col:last-child .vbar-foot .trust-badge .trust-note,.vbar-col:last-child .vbar-foot .proof-badge .proof-links{left:auto;right:0;transform:none}
+.board-table .rank-col{width:46px;font:700 .8rem ui-monospace,monospace;color:#8fa5b8;font-variant-numeric:tabular-nums}
+@media(max-width:620px){
+  .board-heading{align-items:flex-start}
+  .view-switch button{padding:6px 10px;font-size:.78rem}
+}</style><link rel="stylesheet" href="/submit.css"><link rel="icon" href="/proximal-coast-icon-v3.svg" type="image/svg+xml" sizes="any">
 <meta property="og:type" content="website"><meta property="og:title" content="X actually pays."><meta property="og:description" content="See the observed payout range per 1,000 verified impressions."><meta property="og:url" content="https://x-rewards.proximalcoast.com/"><meta property="og:image" content="https://x-rewards.proximalcoast.com/og.png?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="X actually pays: the observed payout range per 1,000 verified impressions.">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="X actually pays."><meta name="twitter:description" content="See the observed payout range per 1,000 verified impressions."><meta name="twitter:image" content="https://x-rewards.proximalcoast.com/og.png?v=6">
 </head><body>
@@ -75,21 +134,28 @@
   <div id="dashboard">
   <section id="archive" class="panel board" aria-labelledby="leaderboard">
     <div class="board-heading"><div><p class="eyebrow hero-brand"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.153h7.594l5.243 6.932 6.064-6.932Zm-1.29 19.49h2.039L6.488 3.24H4.3l13.31 17.403Z"/></svg>Original Content Rewards</p><h1 id="leaderboard">Payout leaderboard</h1></div>
-      <button id="submit" type="button" data-open-submit aria-label="Submit your payout" title="Submit your payout" class="icon-submit"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path stroke-linejoin="round" d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></button>
+      <div class="board-actions">
+        <div class="view-switch" role="group" aria-label="Leaderboard view">
+          <button id="view-chart" type="button" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-9"/></svg>Chart</button>
+          <button id="view-table" type="button" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>Table</button>
+        </div>
+        <button id="submit" type="button" data-open-submit aria-label="Submit your payout" title="Submit your payout" class="icon-submit"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path stroke-linejoin="round" d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></button>
+      </div>
     </div>
     <div class="board-controls"><label>Search creator<input type="search" id="payout-search" placeholder="@handle"></label>
     <label>Payout cycle<select id="payout-cycle"><option value="">All payout cycles</option></select></label>
     <label>Sort<select id="payout-sort"><option value="high">Payout: highest first</option><option value="low">Payout: lowest first</option><option value="recent">Newest cycle</option></select></label>
     <label class="proof-filter"><input type="checkbox" id="payout-verified"> Verified</label></div>
-    <p class="note board-caption"><span>✓ Verified means both screenshots match that payout cycle.</span><span id="review-status"></span><span id="queue-status"></span></p>
-    <div id="payout-wrap" class="table-scroll board-table" hidden><table><thead><tr><th scope="col">Creator</th><th scope="col" class="numeric">Payout</th><th scope="col">Cycle</th><th scope="col">Source</th></tr></thead><tbody id="payout-rows"></tbody></table></div>
+    <p class="note board-caption"><span class="legend-item"><span class="legend-verified"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px"><path d="M20 6 9 17l-5-5"/></svg> Verified</span> = matched payout + analytics screenshots</span><span>·</span><span class="legend-item"><span class="legend-caution"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-1px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Trust, but verify</span> = unverified outlier rate or $5K+ payout-only claim.</span><span id="review-status"></span><span id="queue-status"></span></p>
+    <div id="payout-chart" class="vchart" role="region" aria-label="Payout leaderboard bar chart" hidden></div>
+    <div id="payout-wrap" class="table-scroll board-table" hidden><table><thead><tr><th scope="col" class="rank-col">#</th><th scope="col">Creator</th><th scope="col" class="numeric">Payout</th><th scope="col">Cycle</th><th scope="col">Source</th></tr></thead><tbody id="payout-rows"></tbody></table></div>
     <div class="board-caption foot"><p id="payout-status" class="note" role="status" style="margin:0">Loading payouts…</p><button id="payout-prev" class="secondary" disabled>Previous</button><button id="payout-next" class="secondary" disabled>Next</button><a href="/payouts.csv">CSV</a><a href="/receipts">Data &amp; sources</a></div>
   </section>
   </div>
   <noscript><p>The calculator requires JavaScript. The payout CSV and methodology are available without it.</p></noscript>
 </main>
 <footer class="wrap"><a href="/methodology.txt">Methodology</a> · <a href="/payouts.csv">Download CSV</a> · <a href="https://help.x.com/en/using-x/original-content-rewards">X’s program rules</a><p class="note foot credit">Research from <a href="https://proximalcoast.com/"><img src="/proximal-coast-mark.svg" alt="" width="26" height="26">Proximal Coast</a></p></footer>
-<script type="module" src="/app.mjs"></script><dialog id="submit-payout-dialog" aria-labelledby="submit-payout-title">
+<script type="module" src="/app.mjs?v=3"></script><dialog id="submit-payout-dialog" aria-labelledby="submit-payout-title">
   <h2 id="submit-payout-title">Submit your payout</h2>
   <p>Link the public X posts that show the payout and matching verified impressions. Use the same link twice if both screenshots are in one post.</p>
   <form id="submit-links">

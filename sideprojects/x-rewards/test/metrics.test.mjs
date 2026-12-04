@@ -6,20 +6,20 @@ import {rangeFor,estimate,benchmarkObservations,dollarsPerThousand} from '../pub
 const snapshot=await loadSnapshot();
 const approx=(actual,expected)=>assert.ok(Math.abs(actual-expected)<.000001,[actual,expected].join(' ≠ '));
 test('canonical archive remains independently reproducible',()=>{
- assert.equal(snapshot.payouts.length,527);
- assert.equal(new Set(snapshot.payouts.map(x=>x.creator_handle.toLowerCase()+':'+x.payout_cycle)).size,527);
- assert.equal(snapshot.observations.length,36);
+ assert.equal(snapshot.payouts.length,592);
+ assert.equal(new Set(snapshot.payouts.map(x=>x.creator_handle.toLowerCase()+':'+x.payout_cycle)).size,592);
+ assert.equal(snapshot.observations.length,58);
  assert.equal(csvText(snapshot.payouts).trimEnd().split('\r\n').length,snapshot.payouts.length+1);
 });
 test('verified range uses only audited exact-window observations',()=>{
  const rate=rangeFor(snapshot.observations,'verified');
- assert.equal(rate.sampleCount,11);assert.equal(rate.creatorCount,7);
- approx(rate.min,.058160);approx(rate.median,.669791);approx(rate.max,.895885);
+ assert.equal(rate.sampleCount,17);assert.equal(rate.creatorCount,13);
+ approx(rate.min,.058160);approx(rate.median,.634862);approx(rate.max,.962924);
  assert.equal(rate.creatorSpecific,false);
 });
 test('total impressions are separate and Denche falls back to cohort',()=>{
  const total=rangeFor(snapshot.observations,'total','@Denche2005');
- assert.equal(total.sampleCount,2);assert.equal(total.creatorSpecific,false);
+ assert.equal(total.sampleCount,4);assert.equal(total.creatorSpecific,false);
  assert.ok(total.min<.01);
  assert.equal(rangeFor(snapshot.observations,'verified','@Denche2005').creatorSpecific,false);
  assert.equal(rangeFor(snapshot.observations,'verified','@YOPPY_CYBER').sampleCount,5);
@@ -45,7 +45,7 @@ test('Denche November 20 links payout screenshot without using the reported coun
  assert.equal(dollarsPerThousand(observation).toFixed(2),'1.73');
  const {rows}=await allPublicProofs(snapshot);
  const cohort=benchmarkObservations(snapshot.observations,snapshot.payouts,rows);
- assert.equal(rangeFor(cohort,'verified').sampleCount,10);
+ assert.equal(rangeFor(cohort,'verified').sampleCount,16);
  assert.ok(!cohort.includes(observation));
  assert.ok(!rows.some(r=>r.creator==='Denche2005'&&r.cycle==='2026-11-20'));
  assert.equal(snapshot.historical.find(r=>r.creator==='Denche2005').payoutUsd,2639.84);
@@ -64,6 +64,12 @@ test('December 1 and December 4 audited batches include verified pairs and keep 
  assert.ok(rows.some(r=>r.creator==='timoassi'&&r.cycle==='2026-11-20'&&r.verifiedImpressions===838065));
  assert.ok(rows.some(r=>r.creator==='glitch_catAI'&&r.cycle==='2026-11-20'&&r.verifiedImpressions===1090441));
  assert.ok(rows.some(r=>r.creator==='rosshacx'&&r.cycle==='2026-12-04'&&r.verifiedImpressions===720589));
+ assert.ok(rows.some(r=>r.creator==='mindinpanic'&&r.cycle==='2026-12-04'&&r.verifiedImpressions===634619));
+ assert.ok(rows.some(r=>r.creator==='EngineEngrRnD'&&r.cycle==='2026-11-20'&&r.verifiedImpressions===186349));
+ assert.ok(rows.some(r=>r.creator==='BenBusker'&&r.cycle==='2026-10-23'&&r.verifiedImpressions===180179));
+ assert.ok(rows.some(r=>r.creator==='Killer_Index'&&r.cycle==='2026-10-23'&&r.verifiedImpressions===357050));
+ assert.ok(rows.some(r=>r.creator==='mansion_neco'&&r.cycle==='2026-10-23'&&r.verifiedImpressions===173534));
+ assert.ok(rows.some(r=>r.creator==='jin_ai10'&&r.cycle==='2026-11-20'&&r.verifiedImpressions===122142));
  for (const handle of ['vanshu','nightbeatsdrop','Dfw_Ashh','buildwithdk','ElonsBlueBird','Ionkosm','TheMaran','tobiadonadon_','StarPlatinum_','1okushakkin']) {
   assert.ok(!rows.some(r=>r.creator===handle));
  }

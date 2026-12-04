@@ -25,11 +25,12 @@ test('rank is per payout cycle and exports only normalized fields',async()=>{
   assert.ok(!('decision' in result.rows[0]));
   assert.match(csvLeaderboard(result.rows),/1,KxeSHkstW453827,2026-10-23,576.49,1294196/);
   assert.deepEqual((await leaderboard('2026-10-09')).rows.map(r=>r.creator),['yoppy_cyber']);
-  assert.deepEqual((await leaderboard('2026-11-20')).rows.map(r=>r.creator),['timoassi','RyDawg42','glitch_catAI']);
-  assert.deepEqual((await leaderboard('2026-12-04')).rows.map(r=>r.creator),['rosshacx']);
+  assert.deepEqual((await leaderboard('2026-10-23')).rows.map(r=>r.creator),['KxeSHkstW453827','yoppy_cyber','Killer_Index','BenBusker','mansion_neco']);
+  assert.deepEqual((await leaderboard('2026-11-20')).rows.map(r=>r.creator),['timoassi','EngineEngrRnD','RyDawg42','glitch_catAI','jin_ai10']);
+  assert.deepEqual((await leaderboard('2026-12-04')).rows.map(r=>r.creator),['rosshacx','mindinpanic']);
   const all=await leaderboard();
   assert.deepEqual(all.rows.map(r=>r.payoutUsd),[750.81,588.65,576.49,322.88,214.61]);
-  assert.equal((await Promise.all(all.cycles.map(x=>leaderboard(x)))).flatMap(x=>x.rows).length,10);
+  assert.equal((await Promise.all(all.cycles.map(x=>leaderboard(x)))).flatMap(x=>x.rows).length,16);
 });
 test('ranks by payout descending, not verified impressions',()=>{
   const row=observations.find(r=>r.creator==='ofBleuMoon');
@@ -68,11 +69,11 @@ test('benchmark excludes dated observations without both approved screenshot pro
   const {payouts}=await loadSnapshot();
   const cohort=benchmarkObservations(observations,payouts,rows);
   const result=rangeFor(cohort,'verified');
-  assert.equal(result.sampleCount,10);
-  assert.equal(result.creatorCount,7);
+  assert.equal(result.sampleCount,16);
+  assert.equal(result.creatorCount,13);
   assert.equal(Math.round(result.min*100),6);
-  assert.equal(Math.round(result.max*100),90);
-  assert.equal(Math.round(result.median*1000),719);
+  assert.equal(Math.round(result.max*100),96);
+  assert.equal(Math.round(result.median*1000),652);
   assert.ok(!cohort.some(o=>o.creator==='yoppy_cyber'&&o.cycle==='2026-11-20'));
   assert.equal(rangeFor(cohort,'total'),null);
 });
